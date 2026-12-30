@@ -406,7 +406,7 @@ public final class TransferJob: @unchecked Sendable {
 
     private func makeFolders() {
         let folders = results.indices.filter { results[$0].item.kind == .folder }
-        guard !folders.isEmpty else { return }
+        guard !folders.isEmpty else { note(""); return }   // loose files: clear "Listing files…"
         let total = TransferJob.num(folders.count)
         log?("Making \(total) folders")
         for (j, i) in folders.enumerated() {

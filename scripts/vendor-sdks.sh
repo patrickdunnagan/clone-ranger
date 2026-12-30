@@ -15,13 +15,15 @@ else
 fi
 
 # RED R3D SDK: the newest R3DSDKv* folder in Downloads (or R3D_SDK=<folder>).
-R3D="${R3D_SDK:-$(ls -d "$HOME"/Downloads/R3DSDKv* 2>/dev/null | grep -v '\.zip$' | sort -V | tail -1)}"
+R3D="${R3D_SDK:-$(print -l "$HOME"/Downloads/R3DSDKv*(N/) | sort -V | tail -1)}"
 if [[ -n "$R3D" && -d "$R3D/Include" ]]; then
   mkdir -p Vendor/RED/Include Vendor/RED/Lib Vendor/RED/Redistributable
   cp "$R3D"/Include/*.h Vendor/RED/Include/
   cp "$R3D/Lib/mac64/libR3DSDK-libcpp.a" Vendor/RED/Lib/
   cp "$R3D/Redistributable/mac/REDR3D.dylib" Vendor/RED/Redistributable/
   echo "RED R3D SDK: $(basename "$R3D")"
+elif [[ -f Vendor/RED/Redistributable/REDR3D.dylib && -f Vendor/RED/Lib/libR3DSDK-libcpp.a ]]; then
+  echo "RED R3D SDK: not in Downloads, using the copy already in Vendor/"
 else
   echo "RED R3D SDK not found in Downloads; R3D frames will be skipped" >&2
 fi

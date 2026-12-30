@@ -533,7 +533,7 @@ final class PDFBuilder {
     /// Wrapped text; returns the height used.
     func wrapped(_ s: String, x: CGFloat, y: CGFloat, width: CGFloat, size: CGFloat, color: CGColor, mono: Bool = false) -> CGFloat {
         let a = NSMutableAttributedString(attributedString: attributed(s, size: size, weight: .regular, color: color, mono: mono))
-        let p = NSMutableParagraphStyle(); p.lineBreakMode = .byCharWrapping
+        let p = NSMutableParagraphStyle(); p.lineBreakMode = mono ? .byCharWrapping : .byWordWrapping   // paths break anywhere, sentences between words
         a.addAttribute(.paragraphStyle, value: p, range: NSRange(location: 0, length: a.length))
         let setter = CTFramesetterCreateWithAttributedString(a)
         let fit = CTFramesetterSuggestFrameSizeWithConstraints(setter, CFRange(), nil, CGSize(width: width, height: 10_000), nil)
